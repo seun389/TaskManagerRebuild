@@ -2,7 +2,9 @@
 <p>No tasks found </p>
 
 @else
-
+@if (session('success')) 
+<p> {{session('success')}} </p> 
+@endif
 
 
 <table>
