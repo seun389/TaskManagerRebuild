@@ -45,6 +45,7 @@ class TaskController extends Controller
     public function show(Task $task)
     {
         //
+        return view('tasks.show',compact('task'));
     }
 
     /**
@@ -53,6 +54,7 @@ class TaskController extends Controller
     public function edit(Task $task)
     {
         //
+        return view('tasks.edit',compact('task'));
     }
 
     /**
