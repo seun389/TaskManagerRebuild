@@ -63,6 +63,10 @@ class TaskController extends Controller
     public function update(Request $request, Task $task)
     {
         //
+         $validatedData=$request->validate(['title'=>'string|required|max:50','description'=>'string|nullable|max:255','status'=>'required|in:pending,completed']);
+         $task->update($validatedData);
+         return redirect()->route('tasks.show',$task)->with('success','task successfully updated');
+
     }
 
     /**
