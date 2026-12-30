@@ -10,10 +10,18 @@ class TaskController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
         $tasks=Task::all();
+        if (empty($request->input('search'))) {
+        $tasks = Task::all();
+        } else {
+            $tasks = Task::where('title', 'LIKE', '%' . $request->input('search') . '%')
+            ->orWhere('description', 'LIKE', '%' . $request->input('search') . '%')->get();
+            
+        }
+
         return view('tasks.index',compact('tasks'));
     }
 
@@ -78,5 +86,12 @@ class TaskController extends Controller
         $task->delete();
         return redirect()->route('tasks.index')->with('success', 
         'task successfully deleted');
+    }
+
+
+    public function search(Request $request)
+    {
+
+
     }
 }

@@ -1,15 +1,18 @@
 <head>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-@if($tasks->isEmpty())
-<p>No tasks found </p>
 
-@else
 @if (session('success')) 
 <p> {{session('success')}} </p> 
 @endif
 
 
+
+<form method="GET" action="{{route('tasks.index')}}">
+    @csrf
+    <input type="text" name="search" id="search">
+<button type="submit" >Search</button>
+</form>
 <table>
 <tr><th>S/N</th><th>Title</th><th>Description</th><th>Status</th><th>Operations</th></tr>
 <?php
@@ -33,4 +36,3 @@ $count++;
 @endforeach
 </table>
 
-@endif
